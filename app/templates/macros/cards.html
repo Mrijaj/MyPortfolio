@@ -1,0 +1,9 @@
+{% macro blog_card(post) %}
+<div class="bg-white shadow rounded-xl p-6 hover:shadow-lg transition">
+    <h2 class="text-xl font-bold">
+        <a href="/blog/{{ post.id }}" class="hover:text-blue-600">{{ post.title }}</a>
+    </h2>
+    <p class="text-gray-500 text-sm">{{ post.date }}</p>
+    <p class="text-gray-700 mt-3">{{ post.summary }}</p>
+</div>
+{% endmacro %}

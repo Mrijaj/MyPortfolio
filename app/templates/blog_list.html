@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4 py-16">
+
+    <h1 class="text-4xl font-bold text-center mb-12">Latest Blog Posts</h1>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for post in posts %}
+        <a href="/blog/{{ post.id }}" class="bg-white shadow rounded-xl overflow-hidden block hover:shadow-xl">
+
+            <div class="h-40 bg-gradient-to-r from-blue-500 to-purple-600 flex justify-center items-center">
+                <i class="fas fa-newspaper text-5xl text-white opacity-50"></i>
+            </div>
+
+            <div class="p-6">
+                <p class="text-sm text-blue-600">{{ post.date }}</p>
+                <h2 class="text-xl font-bold mt-2 mb-2">{{ post.title }}</h2>
+                <p class="text-gray-600 text-sm">{{ post.summary }}</p>
+            </div>
+
+        </a>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

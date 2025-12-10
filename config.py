@@ -1,0 +1,2 @@
+class Config:
+    SECRET_KEY = "3d249af9b259b5a2b2a93a7e384756e06c556153a70d00e4966b26f9b3fe8c02"

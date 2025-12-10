@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4 py-16">
+
+  <!-- Minimalist Designer Header (Option C) -->
+  <div class="bg-white rounded-xl resume-soft-shadow p-8 flex flex-col md:flex-row md:justify-between items-start md:items-center gap-6 resume-header-tight">
+
+    <div>
+      <!-- Minimalist look: font-light + controlled size -->
+      <h1 class="text-4xl md:text-5xl font-light text-gray-900 tracking-tight leading-tight">
+        {{ name }}
+      </h1>
+
+      <p class="mt-3 text-gray-500 text-base">
+        Software Developer — Python • Flask • Web • DevOps
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="{{ url_for('static', filename=resume_pdf) }}" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-md hover:bg-blue-700 transition">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Main grid -->
+  <div class="grid md:grid-cols-3 gap-8 mt-8">
+
+    <!-- LEFT COLUMN -->
+    <aside class="md:col-span-1 space-y-6">
+
+      <!-- Contact card -->
+      <div class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Contact</h3>
+        <ul class="text-sm text-gray-600 space-y-2">
+          <li><i class="fas fa-phone mr-2 text-blue-500"></i> +91 6202736628</li>
+          <li><i class="fas fa-envelope mr-2 text-blue-500"></i> ijajhussain6202@gmail.com</li>
+          <li><i class="fas fa-map-marker-alt mr-2 text-blue-500"></i> Pune</li>
+          <li>
+            <i class="fab fa-github mr-2 text-blue-500"></i>
+            <a class="text-blue-600 hover:underline" href="https://github.com/MRJJAZ404" target="_blank">github.com/MRJJAZ404</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Skills card -->
+      <div class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Skills</h3>
+        <div class="flex flex-wrap gap-2">
+          {% for skill in resume.skills %}
+            <span class="text-sm px-3 py-1 bg-gray-50 border rounded text-gray-700">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Education card -->
+      <div class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Education</h3>
+        {% for edu in resume.education %}
+        <div class="mb-3">
+          <div class="text-sm font-semibold text-gray-900">{{ edu.degree }}</div>
+          <div class="text-xs text-green-600">{{ edu.school }}</div>
+          <div class="text-xs text-gray-500">{{ edu.period }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </aside>
+
+    <!-- RIGHT COLUMN -->
+    <div class="md:col-span-2 space-y-6">
+
+      <!-- Profile summary -->
+      <section class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Profile Summary</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Enthusiastic and detail-oriented Python developer with hands-on experience in automation,
+          Flask web development, and data analysis. Skilled in building user-friendly solutions and
+          improving system reliability. Adept at problem-solving, collaborating in teams, and delivering
+          high-quality software.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Work Experience</h3>
+
+        {% for job in resume.experience %}
+        <div class="mb-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <h4 class="text-md font-semibold text-gray-900">{{ job.role }}</h4>
+              <div class="text-sm text-blue-600">{{ job.company }}</div>
+            </div>
+            <div class="text-sm text-gray-500">{{ job.period }}</div>
+          </div>
+          <p class="text-gray-600 text-sm mt-3">{{ job.description }}</p>
+        </div>
+        {% endfor %}
+      </section>
+
+      <!-- Projects (optional) -->
+      <section class="bg-white rounded-lg shadow p-6 border">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Projects</h3>
+
+        <div class="mb-4">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold text-gray-900">Flask Web Application Project</div>
+            <div class="text-sm text-gray-500">2024 - 2025</div>
+          </div>
+          <p class="text-gray-600 text-sm mt-2">Built a portfolio + blog using Flask, Jinja2 templates, Tailwind CSS; included contact form and admin panel.</p>
+        </div>
+
+        <!-- add other projects if you want -->
+      </section>
+
+      <!-- Collapsible PDF Viewer -->
+      <details class="bg-white rounded-lg shadow p-4 border">
+        <summary class="cursor-pointer text-sm font-medium text-gray-800">Preview Full PDF Resume (click to expand)</summary>
+
+        <div class="mt-4">
+          <div class="resume-embed rounded border overflow-hidden">
+            <embed src="{{ url_for('static', filename=resume_pdf) }}"
+                   type="application/pdf"
+                   width="100%"
+                   height="700px" />
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

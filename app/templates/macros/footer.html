@@ -1,0 +1,16 @@
+<footer class="bg-gray-900 text-white py-10 mt-12">
+  <div class="max-w-7xl mx-auto text-center">
+
+    <div class="mb-4 flex justify-center space-x-6">
+      {% for s in socials %}
+        <a href="{{ s.url }}" class="text-gray-400 hover:text-white text-xl">
+          <i class="{{ s.icon }}"></i>
+        </a>
+      {% endfor %}
+    </div>
+
+    <p class="text-gray-500">
+      &copy; {{ year }} {{ name }} — Built with Flask & Tailwind
+    </p>
+  </div>
+</footer>

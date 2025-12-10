@@ -1,0 +1,26 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* white card for embedded resume */
+.resume-embed {
+  background: #ffffff;
+}
+
+/* responsive iframe height */
+@media (max-width: 640px) {
+  .resume-embed embed {
+    height: 500px !important;
+  }
+}
+
+/* reduce top/bottom padding on the resume header */
+.resume-header-tight {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* premium soft shadow */
+.resume-soft-shadow {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}

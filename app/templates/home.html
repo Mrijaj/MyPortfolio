@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="bg-blue-600 text-white text-center py-24">
+    <h1 class="text-5xl font-extrabold mb-4">Hi, I'm {{ name }}</h1>
+    <p class="text-xl text-blue-100 mb-8">DataScience Learner | Python Enthusiast | Problem Solver</p>
+
+    <div class="flex justify-center gap-4">
+        <a href="/resume" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold">
+            View Resume
+        </a>
+        <a href="/contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-bold">
+            Get in Touch
+        </a>
+    </div>
+</div>
+
+<div class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-10">What I Do</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg">
+            <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-server"></i></div>
+            <h3 class="text-xl font-bold mb-2">Backend Development</h3>
+            <p>Building robust APIs with Python, Flask & Django.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg">
+            <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-laptop-code"></i></div>
+            <h3 class="text-xl font-bold mb-2">Frontend Development</h3>
+            <p>UI development using HTML, CSS, JavaScript & Tailwind.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg">
+            <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-database"></i></div>
+            <h3 class="text-xl font-bold mb-2">Database Design</h3>
+            <p>Efficient schema design using PostgreSQL & MySQL.</p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

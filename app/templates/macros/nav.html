@@ -1,0 +1,42 @@
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+
+    <!-- Logo Without Icon -->
+    <a href="/" class="text-2xl font-bold text-blue-600">
+      {{ name }}
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex space-x-6 items-center">
+      {% for item in menu %}
+        {% if item.is_cta %}
+          <a href="{{ item.url }}" class="bg-blue-600 text-white px-4 py-2 rounded-md">
+            {{ item.label }}
+          </a>
+        {% else %}
+          <a href="{{ item.url }}" class="text-gray-700 hover:text-blue-600">
+            {{ item.label }}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Mobile Button -->
+    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+            class="md:hidden text-gray-700 text-2xl">
+      <i class="fas fa-bars"></i>
+    </button>
+
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden bg-white border-t md:hidden">
+    <div class="px-4 py-2 space-y-2">
+      {% for item in menu %}
+        <a href="{{ item.url }}" class="block text-gray-700 py-2 hover:bg-gray-100">
+          {{ item.label }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>

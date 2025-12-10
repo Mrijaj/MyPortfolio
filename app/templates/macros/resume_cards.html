@@ -1,0 +1,15 @@
+{% macro job_card(job) %}
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold">{{ job.role }}</h3>
+    <p class="text-blue-600 font-medium">{{ job.company }} — {{ job.period }}</p>
+    <p class="text-gray-600 mt-2">{{ job.description }}</p>
+</div>
+{% endmacro %}
+
+{% macro edu_card(edu) %}
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold">{{ edu.degree }}</h3>
+    <p class="text-green-600">{{ edu.school }}</p>
+    <p class="text-gray-500">{{ edu.period }}</p>
+</div>
+{% endmacro %}
